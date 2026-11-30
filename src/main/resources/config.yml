@@ -1,0 +1,101 @@
+# ============================================================
+#  OrbitalStrike configuration  (edit, then /orbitalstrike reload)
+# ============================================================
+
+attack:
+  duration-seconds: 60          # default length of a bombardment
+  max-duration-seconds: 300     # cap when retriggers extend an attack
+  max-concurrent-attacks: 3     # how many players can be hunted at once
+  retrigger-mode: EXTEND        # same player triggered again: EXTEND | RESET | IGNORE
+  stop-on-target-death: true    # end the attack when the target dies
+  offline-grace-seconds: 30     # how long to wait for a disconnected target to come back
+  intro-ticks: 40               # extra tracking time before the very first strike (20 ticks = 1s)
+  disabled-worlds: []           # world names where the weapon is disabled, e.g. [spawn_world]
+  protect-death-drops: true     # make items dropped when the target dies fire/explosion proof
+
+timing:                         # one strike cycle = track -> lock -> descent -> cooldown
+  track-ticks: 50               # red tracking beam follows the player
+  min-track-ticks: 18           # with ramp-up the tracking phase shrinks to this
+  ramp-up: true                 # strikes come faster the longer the attack lasts
+  lock-ticks: 28                # frozen-aim warning: your chance to dodge (28 = 1.4s)
+  descent-ticks: 6              # how fast the laser slams down
+  hold-ticks: 16                # how long the beam lingers after impact
+  cooldown-ticks: 8             # pause after impact before tracking again
+
+tracking:
+  prediction-factor: 0.9        # 0 = aim where you are, 1 = aim where you will be on impact
+  max-lead-blocks: 22           # max distance the aim is placed ahead of you
+  smoothing: 0.35               # 0..1, how fast the aim point homes in on you (1 = instant)
+
+extra-beams:                    # smaller satellite beams that rain around each main strike
+  count: 2
+  scatter-radius: 22
+  radius-multiplier: 0.6        # crater size of extra beams relative to main beam
+
+crater:
+  radius: 12                    # horizontal destruction radius of the main beam
+  depth-factor: 0.85            # depth below impact = radius * this
+  height-factor: 1.0            # height above impact = radius * this (trees, houses)
+  roughness: 0.30               # 0 = perfect sphere, higher = ragged edges
+  destroy-liquids: true
+  edge-physics: true            # let sand/gravel fall & water flow at the crater rim (more lag)
+  clear-entities: true          # remove item frames, paintings and dropped items inside the crater
+  scorch:
+    enabled: true               # replace crater walls with burnt blocks
+    chance: 0.55
+    width: 1.6
+    blocks: [BLACKSTONE, BLACKSTONE, COAL_BLOCK, MAGMA_BLOCK, NETHERRACK, COBBLED_DEEPSLATE]
+
+fire:
+  enabled: true                 # fire on the scorched crater floor/walls
+  chance: 0.10                  # chance per scorched block
+
+limits:
+  max-blocks-per-strike: 7000   # hard cap per beam (nearest-to-center blocks go first)
+  max-blocks-per-second: 15000  # global cap across all beams / all attacks
+  max-ms-per-tick: 10           # time budget for block changes each tick (protects TPS)
+  max-active-strikes: 12        # beams in flight at once (extras are dropped when full)
+
+protected-blocks:               # never destroyed
+  - BEDROCK
+  - BARRIER
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - STRUCTURE_BLOCK
+  - STRUCTURE_VOID
+  - JIGSAW
+  - LIGHT
+  - END_PORTAL
+  - END_PORTAL_FRAME
+  - REINFORCED_DEEPSLATE
+
+damage:
+  enabled: true
+  max: 60.0                     # damage at the exact center (20 = a full health bar)
+  min: 6.0                      # damage at the edge of the damage radius
+  radius: 14.0
+  players: true
+  mobs: true
+  knockback: 1.6
+  ignite-ticks: 100             # set victims on fire (0 = off)
+
+visuals:
+  beam-height: 300              # how far above the impact point the laser starts
+  beam-radius: 1.4              # thickness of the main beam
+  beam-step: 4.0                # blocks between particle samples (higher = fewer particles)
+  quality: 1.0                  # particle multiplier; lower to 0.5 if viewers' clients lag
+  force-long-distance: true     # particles visible from up to ~500 blocks
+  sounds: true
+  sound-volume: 6.0
+
+messages:                       # & color codes; leave a line empty ("") to disable it
+  broadcast: "&4&l[ORBITAL STRIKE] &c%player% has been marked by an orbital satellite!"
+  title: "&4&lORBITAL STRIKE"
+  subtitle: "&cSatellite lock acquired"
+  lock-title: "&c&lTARGET LOCKED"
+  lock-subtitle: "&eRUN!"
+  actionbar-tracking: "&c&lSatellite tracking..."
+  actionbar-impact: "&4&lIMPACT IN &f%time%s"
+  end-title: "&a&lSATELLITE OFFLINE"
+  end-subtitle: "&7You survived... for now"

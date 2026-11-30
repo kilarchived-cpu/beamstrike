@@ -1,0 +1,15 @@
+name: OrbitalStrike
+version: 1.0.0
+main: dev.orbital.strike.OrbitalStrikePlugin
+api-version: '1.20'
+description: Relentless homing orbital laser bombardment for interactive streams.
+commands:
+  orbitalstrike:
+    description: Control the orbital strike system
+    usage: /<command> <player | start <player> [seconds] | once <player> | stop [player] | status | reload>
+    aliases: [orbital]
+    permission: orbitalstrike.use
+permissions:
+  orbitalstrike.use:
+    description: Use the /orbitalstrike command
+    default: op
